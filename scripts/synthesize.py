@@ -29,12 +29,18 @@ def synthesize(sources_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("-s", "--sources", default="sources")
-    ap.add_argument("-o", "--out", default="references/8-area-research.md")
+    ap.add_argument(
+        "-o",
+        "--out",
+        default="",
+        help="output path; derived from sources dir name when empty",
+    )
     args = ap.parse_args()
 
     synth = synthesize(args.sources)
+    out = args.out or f"references/8-area-research-{synth['round_id']}.md"
     lines = [
-        "# 8-Area Research Round 2026-12-02",
+        f"# 8-Area Research Round {synth['round_id']}",
         "",
         "_Synthesized from harvested raw sources._",
         "",
@@ -44,8 +50,8 @@ def main():
         "- status: synthesized",
         "",
     ]
-    pathlib.Path(args.out).write_text("\n".join(lines) + "\n")
-    print(f"synthesized -> {args.out}")
+    pathlib.Path(out).write_text("\n".join(lines) + "\n")
+    print(f"synthesized -> {out}")
     return 0
 
 

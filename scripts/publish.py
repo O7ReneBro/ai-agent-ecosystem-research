@@ -32,7 +32,7 @@ def main():
     ap.add_argument("-p", "--push", action="store_true", help="push to origin/main")
     args = ap.parse_args()
 
-    root = pathlib.Path(__file__).resolve().parent
+    root = pathlib.Path(__file__).resolve().parent.parent  # repo root (sibling of scripts/)
     cfg = yaml.safe_load((root / "config" / "research-config.yaml").read_text())
     owner = cfg["publish"]["github"]["owner"]
     repo = cfg["publish"]["github"]["repo"]
