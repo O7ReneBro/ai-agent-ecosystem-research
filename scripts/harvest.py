@@ -38,6 +38,7 @@ def main():
     for i, q in enumerate(args.query, start=1):
         slug = q.replace(" ", "-").lower()
         slug = "".join(c for c in slug if c.isalnum() or c in "-_") or f"query-{i}"
+        snap = fetch_web(q)
         path = base / f"{slug}-{i}.json"
         (path).write_text(json.dumps(snap, indent=2))
         print(f"harvested: {q} -> {path.name}")
