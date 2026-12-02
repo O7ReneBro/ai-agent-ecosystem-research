@@ -1,0 +1,19 @@
+# Development, testing, and quality tooling
+
+# Runtime
+-r requirements.txt
+
+# Test runner
+pytest>=8.0
+
+# Linter + formatter
+ruff>=0.6
+
+# Schema validation for research-round manifests
+jsonschema>=4.23
+
+# Git pre-commit hooks (lint + format on commit)
+pre-commit>=4.0
+
+# Standalone HTTP fetchers (for scripts outside the Hermes web tools)
+requests>=2.31.0

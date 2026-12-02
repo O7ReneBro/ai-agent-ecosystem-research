@@ -1,0 +1,14 @@
+# Byte-compiled / package
+__pycache__/
+*.py[cod]
+
+# Test / coverage
+.pytest_cache/
+coverage.xml
+htmlcov/
+
+# Config / sensitive
+config/research-config.yaml
+*.egg-info/
+.venv/
+venv/

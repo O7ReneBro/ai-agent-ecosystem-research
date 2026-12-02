@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-ecosystem-research"
+version = "0.1.0"
+description = "2026 AI agent ecosystem reference skill and research/publish pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Renel (renel)", email = "35942221+O7ReneBro@users.noreply.github.com"}]
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "jsonschema>=4.23",
+    "pre-commit>=4.0",
+    "requests>=2.31.0",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+exclude = ["__pycache__", ".git", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known_first_party = ["ai_agent_ecosystem_research"]
+force_sort_within_segments = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
