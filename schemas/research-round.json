@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchRound",
+  "description": "Structured manifest produced by the research pipeline for one research round.",
+  "type": "object",
+  "required": [
+    "round_id", "title", "period", "scope", "synthesis", "areas",
+    "sources", "deliverables", "metadata"
+  ],
+  "properties": {
+    "round_id": { "type": "string", "description": "Round identifier, e.g. 2026-12-02." },
+    "title": { "type": "string" },
+    "period": { "type": "string", "description": "Research window, e.g. 2026-Q4." },
+    "scope": { "type": "string", "description": "Research question or label." },
+    "approach": { "type": "string", "description": "Method: web + knowledge dossier." },
+    "synthesis": {
+      "type": "object",
+      "properties": {
+        "themes": { "type": "array", "items": { "type": "string" } },
+        "tradeoffs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "areas": {
+      "type": "object",
+      "description": "8 research areas keyed by slug.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "summary"],
+        "properties": {
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "web": { "type": "array", "items": { "type": "string" } },
+        "knowledge": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "deliverables": {
+      "type": "object",
+      "properties": {
+        "skill": { "type": "string" },
+        "detailed": { "type": "string" },
+        "docs": { "type": "string" },
+        "scripts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "author": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    }
+  }
+}

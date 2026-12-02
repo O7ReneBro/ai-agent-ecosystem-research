@@ -1,0 +1,37 @@
+# Research pipeline configuration
+
+name: "ai-agent-ecosystem-research"
+owner:
+  github: "O7ReneBro"
+  email: "35942221+O7ReneBro@users.noreply.github.com"
+
+output:
+  repo: "ai-agent-ecosystem-research"
+  base_dir: "C:/Users/renel/ai-agent-ecosystem-research"
+
+rounds:
+  - round_id: "2026-12-02"
+    date: "2026-12-02"
+    scope: "2026 AI agent ecosystem: skills, memory, frameworks, coding"
+    source_knowledge: "ai-agent-research-summary.md"
+    sources_web:
+      - "web_search, web_extract"
+    publish_target: "main"
+
+publish:
+  github:
+    owner: "O7ReneBro"
+    repo: "ai-agent-ecosystem-research"
+    branch: "main"
+    protocol: "https"
+
+skills:
+  name: "ai-agent-ecosystem-research"
+  description: "2026 AI agent ecosystem: skills, memory, frameworks, coding."
+  version: "0.1.0"
+  license: "MIT"
+
+scripts:
+  harvest: "scripts/harvest.py"
+  synthesize: "scripts/synthesize.py"
+  publish: "scripts/publish.py"
