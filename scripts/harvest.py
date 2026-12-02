@@ -35,10 +35,12 @@ def main():
 
     base = pathlib.Path(args.out)
     base.mkdir(exist_ok=True)
-    for q in args.query:
-        snap = fetch_web(q)
-        (base / f"{q.split()[0]}.json").write_text(json.dumps(snap, indent=2))
-        print(f"harvested: {q}")
+    for i, q in enumerate(args.query, start=1):
+        slug = q.replace(" ", "-").lower()
+        slug = "".join(c for c in slug if c.isalnum() or c in "-_") or f"query-{i}"
+        path = base / f"{slug}-{i}.json"
+        (path).write_text(json.dumps(snap, indent=2))
+        print(f"harvested: {q} -> {path.name}")
     print(f"wrote {len(args.query)} snapshot(s) to {base}")
     return 0
 
